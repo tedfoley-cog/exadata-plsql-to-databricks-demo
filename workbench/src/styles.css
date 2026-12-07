@@ -113,8 +113,8 @@ details summary { cursor: pointer; font-weight: 600; }
 tr.tail td { color: var(--muted); background: #fafafa; }
 
 @media (max-width: 760px) {
-  .shell { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; gap: 10px; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; height: auto; gap: 10px; min-width: 0; }
   .sidebar nav { flex-direction: row; overflow-x: auto; gap: 4px; }
   .nav-link { white-space: nowrap; } .nav-step, .sidebar-foot { display: none; }
   .main { padding: 16px 14px; }
