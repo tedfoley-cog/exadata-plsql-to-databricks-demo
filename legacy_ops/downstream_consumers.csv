@@ -1,0 +1,8 @@
+OBJECT_NAME,CONSUMER,CONSUMER_TYPE,OWNER,LAST_ACCESS,ACCESS_COUNT_90D
+MV_MODEL_QUALITY,Quality Council - Model Defect Trend,OBIEE report,quality.council@kcv.example,2026-11-29,412
+WARRANTY_ACCRUAL,Month-end warranty accrual posting (SAP S/4 FI),ODI interface,finance.close@kcv.example,2026-10-31,3
+WARRANTY_ACCRUAL,Warranty Cost Pack,Excel / ODBC,aftersales.controlling@kcv.example,2026-11-27,38
+MATERIAL_REQUIREMENTS,Supplier call-off export,PL/SQL extract (supplier portal),supply.chain@kcv.example,2026-11-29,90
+PLANT_SHIFT_KPI,Andon shift board BRS / MNS,Grafana (Oracle datasource),plant.it@kcv.example,2026-11-29,25811
+V_WARRANTY_CLAIM_DETAIL,Ad-hoc analysis (5 named Toad users),Direct SQL,aftersales.analytics@kcv.example,2026-11-26,147
+WARRANTY_CLAIMS,Dealer portal claim status API,REST via ORDS,dealer.portal@kcv.example,2026-11-29,61220
