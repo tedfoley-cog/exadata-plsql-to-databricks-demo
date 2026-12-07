@@ -114,7 +114,7 @@ def _runs(a: Asset, estate: Estate) -> dict[str, Any] | None:
     return {"runs90d": len(recent), "failed90d": sum(r[status_key].upper() == "FAILED" for r in recent), "lastRun": last[date_key],
             "lastStatus": last[status_key].upper(), "lastInfo": last.get("ADDITIONAL_INFO") or last.get("NOTE") or None,
             "history": [{"at": r[date_key], "status": r[status_key].upper(), "info": r.get("ADDITIONAL_INFO") or r.get("NOTE") or "",
-                         "task": r.get("TASK_NAME")} for r in sorted(rows, key=lambda r: r[date_key])[-120:]]}
+                         "task": r.get("TASK_NAME")} for r in sorted(rows, key=lambda r: r[date_key]) if r in recent or r is last]}
 
 
 def _disposition(a: Asset, estate: Estate, runs: dict[str, Any] | None) -> tuple[str, str]:

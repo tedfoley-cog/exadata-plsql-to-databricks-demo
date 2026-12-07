@@ -64,3 +64,10 @@ def test_lineage_reaches_consumers(inventory):
     edges = {(e["from"], e["to"]) for e in inventory["lineage"]["edges"]}
     assert ("file:DLR_CLAIMS", "mapping:m_DLR_CLAIMS_STG") in edges or any(f.startswith("file:") and t == "mapping:m_DLR_CLAIMS_STG" for f, t in edges)
     assert any(t.startswith("consumer:") for _, t in edges)
+
+
+def test_run_history_covers_the_full_90_days(inventory):
+    wf = by_key(inventory, "workflow:wf_KCV_DAILY_LOAD")["runs"]
+    assert len({h["at"][:10] for h in wf["history"]}) == 90
+    dealer = by_key(inventory, "job:KCV_DEALER_STATEMENTS")["runs"]
+    assert [h["status"] for h in dealer["history"]] == ["FAILED"]
