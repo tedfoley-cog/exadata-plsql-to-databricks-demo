@@ -6,7 +6,8 @@ import { KIND_COLOR, KIND_LABEL, useData } from "../data";
 export default function Lineage() {
   const { inventory: inv } = useData();
   const [params, setParams] = useSearchParams();
-  const focus = params.get("focus") ?? "table:WARRANTY_CLAIMS";
+  const requested = params.get("focus");
+  const focus = requested && inv.lineage.nodes.some((n) => n.id === requested) ? requested : "table:WARRANTY_CLAIMS";
   const depth = Number(params.get("depth") ?? 3);
   const nodes = new Map(inv.lineage.nodes.map((n) => [n.id, n]));
   const assets = new Map(inv.assets.map((a) => [a.key, a]));
@@ -39,7 +40,7 @@ export default function Lineage() {
   }, [focus, depth, inv.lineage]); // eslint-disable-line react-hooks/exhaustive-deps
   const downstream = shown.filter((n) => n.layer > 0);
   const consumers = downstream.map((n) => nodes.get(n.id)).filter((n) => n?.kind === "consumer");
-  const options = inv.lineage.nodes.filter((n) => n.kind !== "consumer" && n.kind !== "file");
+  const options = inv.lineage.nodes;
   return (
     <div className="page" data-testid="page-lineage">
       <header className="page-head">

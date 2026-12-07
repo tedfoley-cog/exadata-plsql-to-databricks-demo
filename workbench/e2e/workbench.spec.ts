@@ -112,6 +112,14 @@ test("lineage: impact of a table change reaches downstream consumers; nodes re-c
   await expect(page.getByTestId("drawer")).toContainText("mv_model_quality");
 });
 
+test("lineage: unknown focus falls back to the default; consumer focus stays in sync with the selector", async ({ page }) => {
+  await page.goto("/lineage?focus=NOT_A_NODE");
+  await expect(page.getByTestId("lineage-focus")).toHaveValue("table:WARRANTY_CLAIMS");
+  await expect(page.getByTestId("impact")).not.toContainText("NOT_A_NODE");
+  await page.locator('[data-node^="consumer:"]').first().click();
+  await expect(page.getByTestId("lineage-focus")).toHaveValue(/^consumer:/);
+});
+
 test("nightly close: chain detail, run calendars and incidents", async ({ page }) => {
   await page.goto("/close");
   await expect(page.getByTestId("chain-detail")).toContainText("no dependency is enforced");
@@ -119,6 +127,7 @@ test("nightly close: chain detail, run calendars and incidents", async ({ page }
   await expect(page.getByTestId("chain-detail")).toContainText("pkg_mes.build_shift_kpi(p_run_date - 2, p_run_date - 1)");
   await expect(page.getByTestId("cal-close").getByTestId("cal-day")).toHaveCount(90);
   await expect(page.getByTestId("cal-close").locator(".cal-day.fail")).toHaveCount(1);
+  await expect(page.getByTestId("cal-wf").getByTestId("cal-day")).toHaveCount(90);
   await expect(page.getByTestId("incidents")).toContainText("ORA-20010");
   await expect(page.getByTestId("incidents")).toContainText("Trailer count mismatch");
 });
