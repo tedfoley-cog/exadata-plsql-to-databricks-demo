@@ -1,0 +1,13 @@
+DEALER_CODE,DEALER_NAME,COUNTRY,REGION
+DTR011,Kestrel Marmara Dealer 1,TR,Marmara
+DTR012,Kestrel Ege Dealer 2,TR,Ege
+DTR013,Kestrel Ic Anadolu Dealer 3,TR,Ic Anadolu
+DTR014,Kestrel Akdeniz Dealer 4,TR,Akdeniz
+DDE015,Kestrel DACH Dealer 5,DE,DACH
+DDE016,Kestrel DACH Dealer 6,DE,DACH
+DGB017,Kestrel UK&I Dealer 7,GB,UK&I
+DGB018,Kestrel UK&I Dealer 8,GB,UK&I
+DPL019,Kestrel CEE Dealer 9,PL,CEE
+DRO020,Kestrel CEE Dealer 10,RO,CEE
+DTR021,Kestrel Karadeniz Dealer 11,TR,Karadeniz
+DIT022,Kestrel South EU Dealer 12,IT,South EU

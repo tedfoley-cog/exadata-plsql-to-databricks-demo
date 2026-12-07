@@ -1,0 +1,18 @@
+[project]
+name = "exadata-plsql-to-databricks-demo"
+version = "0.1.0"
+description = "Offline harness for migrating Exadata PL/SQL + Informatica PowerCenter to Databricks Lakeflow."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+extend-exclude = ["workbench", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "UP038"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+pythonpath = ["."]

@@ -1,0 +1,16 @@
+# Lakeflow Spark Declarative Pipeline: KCV nightly close (replaces PKG_DAILY_CLOSE + wf_KCV_DAILY_LOAD).
+# Runs locally with `spark-pipelines run` (Spark 4.1) and deploys to Databricks unchanged except for
+# the landing/ folder, which stands in for the cutover unload and Auto Loader.
+name: kcv_daily_close
+storage: file:///${REPO_ROOT}/build/pipeline-storage
+database: default
+configuration:
+  spark.sql.session.timeZone: UTC
+  kcv.snapshot_dir: exadata_snapshot
+  kcv.landing_dir: landing
+  kcv.run_date: "2026-11-30"
+libraries:
+  - glob:
+      include: landing/**
+  - glob:
+      include: transformations/**

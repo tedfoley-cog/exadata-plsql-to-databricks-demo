@@ -1,0 +1,17 @@
+build/
+reports/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+databricks/pipelines/.spark-pipeline.local.yml
+metastore_db/
+derby.log
+spark-warehouse/
+node_modules/
+workbench/dist/
+workbench/public/data/
+workbench/test-results/
+workbench/playwright-report/
+*.tsbuildinfo

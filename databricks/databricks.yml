@@ -1,0 +1,32 @@
+# Databricks Asset Bundle for the migrated KCV nightly close.
+# Locally the same pipeline runs with OSS `spark-pipelines` (see migration/pipeline.py); nothing here is
+# deployed during the demo.
+bundle:
+  name: kcv-daily-close
+
+variables:
+  catalog: {default: main}
+  schema: {default: kcv_mfg}
+  landing_volume: {default: /Volumes/main/kcv_landing/drops}
+  snapshot_volume: {default: /Volumes/main/kcv_landing/exadata_snapshot}
+
+resources:
+  pipelines:
+    kcv_daily_close:
+      name: kcv-daily-close-${bundle.target}
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      configuration:
+        kcv.landing_dir: ${var.landing_volume}
+        kcv.snapshot_dir: ${var.snapshot_volume}
+      libraries:
+        - glob: {include: pipelines/landing/**}
+        - glob: {include: pipelines/transformations/**}
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production

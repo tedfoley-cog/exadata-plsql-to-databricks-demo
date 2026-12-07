@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Exadata PL/SQL + PowerCenter → Databricks migration flow</title>
+<style>
+body{margin:0;font:14px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2933;background:#fff}
+.wrap{width:1280px;padding:28px 32px;box-sizing:border-box}
+h1{font-size:20px;margin:0 0 4px}.sub{color:#52606d;margin:0 0 22px}
+.row{display:grid;grid-template-columns:230px 32px 1fr 32px 1fr 32px 1fr 32px 1fr;align-items:stretch}
+.col{border-radius:10px;padding:14px;border:1px solid #d9e2ec}
+.col h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.col ul{margin:0;padding-left:16px}.col li{margin:3px 0}
+.src{background:#fef2f2;border-color:#fca5a5}.src h2{color:#b91c1c}
+.st{background:#f0f4f8}.st h2{color:#334e68}
+.dst{background:#ecfdf5;border-color:#6ee7b7}.dst h2{color:#047857}
+.arrow{display:flex;align-items:center;justify-content:center;color:#9aa5b1;font-size:22px}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:#fff;border:1px solid #cbd2d9;margin:2px 2px 0 0}
+.loop{margin:14px 0 0 262px;border:2px dashed #f59e0b;border-radius:10px;padding:10px 14px;background:#fffbeb;color:#92400e}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.box{border:1px solid #d9e2ec;border-radius:10px;padding:12px 14px}
+.box b{display:block;margin-bottom:4px}
+</style></head><body><div class="wrap">
+<h1>Exadata PL/SQL + PowerCenter → Databricks: what Devin runs live</h1>
+<p class="sub">Day-zero repo: Oracle schema, PowerCenter export and run history in; empty Databricks target. Every step runs offline inside the Devin session and is visible in the Migration Workbench.</p>
+<div class="row">
+ <div class="col src"><h2>Legacy estate</h2><ul>
+  <li>7 PL/SQL packages, 429 lines</li><li>Row trigger, view, MV</li><li>3 DBMS_SCHEDULER jobs</li>
+  <li>PowerCenter: 2 mappings, 1 workflow, .par</li><li>90 days of run history, consumers</li><li>Golden outputs from real Oracle 23ai</li></ul></div>
+ <div class="arrow">→</div>
+ <div class="col st"><h2>1 · Assess</h2><ul><li>Inventory + lineage + impact</li><li>Nightly close chain, incidents</li><li>Semantic risk flags<br><span class="tag">ADD_MONTHS</span><span class="tag">KEEP DENSE_RANK</span><span class="tag">06:00 day</span><span class="tag">recursion</span><span class="tag">row trigger</span><span class="tag">locale</span></li></ul></div>
+ <div class="arrow">→</div>
+ <div class="col st"><h2>2 · Rationalize</h2><ul><li>Disposition per asset<br><span class="tag">CONVERT</span><span class="tag">REPLATFORM</span><span class="tag">REPLACE</span><span class="tag">MIGRATE</span><span class="tag">RETIRE</span></li><li>Human decisions for the review queue (validated, persisted)</li></ul></div>
+ <div class="arrow">→</div>
+ <div class="col st"><h2>3 · Convert</h2><ul><li>PL/SQL + trigger → Lakeflow SQL (silver/gold)</li><li>Mappings → bronze/silver with expectations</li><li>Scheduler + workflow → one Databricks job</li><li>MV → gold materialized view</li></ul></div>
+ <div class="arrow">→</div>
+ <div class="col dst"><h2>4 · Reconcile</h2><ul><li>Run pipeline (spark-pipelines)</li><li>Row-level parity by key vs Oracle</li><li>Mismatch samples per column</li><li>Target: 7/7 outputs PASS</li></ul></div>
+</div>
+<div class="loop">↺ On FAIL: Devin opens the mismatch sample, finds the Oracle or PowerCenter semantics the SQL missed, fixes the conversion and reruns. Golden outputs and tolerances are never edited.</div>
+<div class="foot">
+ <div class="box"><b>Runs where</b>Local Spark 4.1 + OSS Spark Declarative Pipelines, the same SQL a Databricks Lakeflow pipeline runs. No Oracle, Informatica or Databricks credentials.</div>
+ <div class="box"><b>Evidence</b>reports/reconciliation.json + the Workbench Reconciliation page; golden outputs are reproducible with <code>make golden</code>.</div>
+</div>
+</div></body></html>

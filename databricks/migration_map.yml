@@ -1,0 +1,39 @@
+# Migration contract: which Oracle output is proven by which Databricks gold table.
+# Oracle side: golden/<name>.csv, captured from Oracle Database 23ai Free after PKG_DAILY_CLOSE.RUN(2026-11-30).
+# Databricks side: build/spark-warehouse/<target> after the local pipeline run.
+# Column names are compared lower-case; numbers within tolerance; dates/timestamps as ISO strings.
+version: 1
+run_date: "2026-11-30"
+tolerance:
+  abs: 0.000001
+  rel: 0
+
+outputs:
+  prod_confirmations:
+    oracle: PKG_MES.LOAD_CONFIRMATIONS -> PROD_CONFIRMATIONS
+    target: gold_prod_confirmations
+    keys: [conf_id]
+  warranty_claims:
+    oracle: PKG_WARRANTY.MERGE_CLAIMS + TRG_WARRANTY_CLAIMS_BIU -> WARRANTY_CLAIMS
+    target: gold_warranty_claims
+    keys: [claim_ref]
+  claim_rejects:
+    oracle: m_DLR_CLAIMS_STG (RTR_VALID.DEFAULT1) -> CLAIM_REJECTS
+    target: gold_claim_rejects
+    keys: [claim_ref]
+  plant_shift_kpi:
+    oracle: PKG_MES.BUILD_SHIFT_KPI -> PLANT_SHIFT_KPI
+    target: gold_plant_shift_kpi
+    keys: [prod_day, plant_code, shift_code]
+  warranty_accrual:
+    oracle: PKG_WARRANTY.BUILD_ACCRUAL -> WARRANTY_ACCRUAL
+    target: gold_warranty_accrual
+    keys: [period_month, model_code]
+  material_requirements:
+    oracle: PKG_MRP.EXPLODE_REQUIREMENTS -> MATERIAL_REQUIREMENTS
+    target: gold_material_requirements
+    keys: [run_date, plant_code, need_week, part_no]
+  mv_model_quality:
+    oracle: MV_MODEL_QUALITY (over V_WARRANTY_CLAIM_DETAIL)
+    target: gold_mv_model_quality
+    keys: [model_code, claim_month, defect_code]

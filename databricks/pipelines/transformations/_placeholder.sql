@@ -1,0 +1,3 @@
+-- Converted PL/SQL packages and PowerCenter mappings go in this folder (one .sql or .py file per unit).
+-- Gold table names and grains are fixed by databricks/migration_map.yml.
+-- Delete this file once the first unit is converted.
